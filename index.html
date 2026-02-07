@@ -1,0 +1,101 @@
+import React, { useState, useEffect } from "react";
+{tab === "montage" && (
+<>
+<h1>Montage Vidéo</h1>
+<p>Simulation montage style CapCut</p>
+<div style={{ height: 200, background: "black", marginBottom: 20 }} />
+
+<h3>Effets couleurs</h3>
+<input type="range" /> Luminosité
+<input type="range" /> Contraste
+<input type="range" /> Saturation
+
+<h3>Format vidéo</h3>
+<select>
+<option>16:9 YouTube</option>
+<option>9:16 TikTok</option>
+<option>1:1 Instagram</option>
+</select>
+
+<h3>Timeline</h3>
+<div style={{ height: 100, background: "#ddd" }} />
+</>
+)}
+
+{tab === "videos" && (
+<>
+<h1>Vidéos</h1>
+<MediaGrid list={videoFiles} />
+</>
+)}
+
+{tab === "apropos" && (
+<>
+<h1>À propos</h1>
+<img
+src="https://picsum.photos/300"
+style={{ borderRadius: "50%", marginBottom: 20 }}
+/>
+<p>
+Clovis Photographie — Passionné par la photo, la vidéo et la
+création visuelle.
+</p>
+
+<h3>Comment utiliser l'application</h3>
+<ul>
+<li>Galerie : voir tous les médias</li>
+<li>Recherche : trouver rapidement</li>
+<li>Photos : voir uniquement les photos</li>
+<li>IA : créer images</li>
+<li>Montage : montage vidéo</li>
+<li>Vidéos : voir vidéos</li>
+</ul>
+
+<h3>Réseaux</h3>
+<p>Instagram : ClovisPhotographie</p>
+<p>Site : Clovisphotographie.com</p>
+</>
+)}
+</div>
+</div>
+);
+}
+
+// =============================
+// CODE SERVEUR IA
+// Créer fichier : app/api/generate-image/route.js
+// =============================
+
+/*
+import OpenAI from "openai";
+import { NextResponse } from "next/server";
+
+const openai = new OpenAI({
+apiKey: process.env.OPENAI_API_KEY,
+});
+
+export async function POST(req) {
+try {
+const { prompt } = await req.json();
+
+const result = await openai.images.generate({
+model: "gpt-image-1",
+prompt,
+size: "1024x1024",
+});
+
+return NextResponse.json({
+image: result.data[0].url,
+});
+} catch (err) {
+return NextResponse.json({ error: "Erreur IA" }, { status: 500 });
+}
+}
+*/
+
+// =============================
+// CONFIGURATION CLE API
+// Créer fichier : .env.local
+// =============================
+
+// OPENAI_API_KEY=ta_clef_api
